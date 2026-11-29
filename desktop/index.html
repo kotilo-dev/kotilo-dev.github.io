@@ -13,20 +13,21 @@
   <meta property="og:url" content="https://kotilo.dev/desktop/">
   <link rel="canonical" href="https://kotilo.dev/desktop/">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#14110f">
-  <link rel="preload" href="/assets/fonts/Fraunces-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#18201c">
+  <link rel="preload" href="/assets/fonts/Recursive-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/style.css">
 </head>
-<body>
+<body class="desk">
 
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="/"><img src="/assets/img/kotilo.svg" alt="">Kotilo<span class="crumb">Desktop</span></a>
-    <nav class="nav">
+    <a class="brand" href="/" aria-label="Kotilo home"><img src="/assets/img/kotilo.svg" alt=""><span class="brand-text">Kotilo</span><span class="crumb">Desktop</span></a>
+    <nav class="nav" aria-label="Main">
       <a href="#features">Features</a>
       <a href="#agents">Agents</a>
       <a href="#privacy">Privacy</a>
-      <a href="https://github.com/kotilo-dev/kotilo#code-signing-policy">Code signing policy</a>
+      <a href="https://github.com/kotilo-dev/kotilo/wiki">Guide</a>
+      <a class="nav-wide" href="https://github.com/kotilo-dev/kotilo#code-signing-policy">Code signing policy</a>
       <a class="nav-keep" href="https://github.com/kotilo-dev/kotilo">GitHub</a>
       <a class="nav-keep" href="#download">Download</a>
     </nav>
@@ -34,182 +35,232 @@
 </header>
 
 <main>
-  <div class="hero wrap">
-    <div class="hero-text">
-      <img class="hero-icon" src="/assets/img/kotilo.svg" alt="">
-      <h1>Run your AI coding agents side by side. <span class="soft">See which one needs you.</span></h1>
-      <p class="lead">Claude Code, Codex, Copilot, Gemini and more in real terminals. Kotilo shows which agent is working and which one is waiting, lets you answer permission requests in one click, and keeps track of what it all costs.</p>
+  <div class="intro wrap">
+    <h1>Run your AI coding agents side by side.<br> See which one needs you.</h1>
+    <p class="lead">Claude Code, Codex, Copilot, Gemini and more, each in a real terminal. Kotilo shows which agent is working and which one is waiting, lets you answer permission requests in one click, and keeps track of what it all costs.</p>
+    <div class="intro-act">
       <div class="cta">
         <a class="btn btn-primary" href="#download">Download</a>
         <a class="btn" href="https://github.com/kotilo-dev/kotilo">Source on GitHub</a>
       </div>
-      <div class="meta">Windows 11 (x64, ARM64) · Linux (x64) · macOS preview · Apache-2.0</div>
-    </div>
-    <div class="shot">
-      <img src="/assets/img/mission-control.webp" width="1384" height="630"
-           alt="Mission control in Gruvbox Dark: gateway needs permission, orders-service is working, docs-site is done, with plan limits above">
+      <p class="meta">For Windows 11 and Linux, with a macOS preview. Free and open source under Apache-2.0.</p>
     </div>
   </div>
 
-  <section id="features">
+  <!-- The demo scene: Mission control on a desktop, with Kotilo's taskbar button and the robot snail
+       below it. assets/demo.js plays a loop: an agent asks for permission, the answer goes through, another
+       one finishes. The four agents show Kotilo's four state colours. -->
+  <div class="scene" id="mc" role="group" aria-label="Demo of Kotilo Desktop: four agents in Mission control; one asks for permission and you answer it" data-perm="closed" data-snail="work">
     <div class="wrap">
-      <h2>All your agents in one window. <span class="soft">Each in a real terminal.</span></h2>
-      <p class="section-lead">Agents run unmodified in real terminals, signed in with your own account. Kotilo listens to the hooks and plugins they already provide, so it knows what each session is doing, including sessions you started outside Kotilo.</p>
-      <div class="states">
-        <span class="state"><span class="dot" style="background: var(--working)"></span>Working</span>
-        <span class="state"><span class="dot" style="background: var(--blocked)"></span>Waiting for permission</span>
-        <span class="state"><span class="dot" style="background: var(--blocked)"></span>Waiting for input</span>
-        <span class="state"><span class="dot" style="background: var(--done)"></span>Done</span>
-        <span class="state"><span class="dot" style="background: var(--idle)"></span>Idle</span>
-      </div>
-      <div class="features cols-2">
-        <div class="group">
-          <h3 class="group-title">Agents and terminals</h3>
-          <dl>
-            <dt>Real terminals</dt>
-            <dd>Tabs and split panes with ConPTY shells, agent CLIs and your own commands. Clickable <code>file:line</code> links, file tree and diffs.</dd>
-            <dt>Permission card</dt>
-            <dd>The tool, the command or file and a risk label. Allow once, always allow or deny with one click, or answer in the terminal.</dd>
-            <dt>Mission control</dt>
-            <dd>Every running agent on one screen, with a timeline of what each session did and the files it changed.</dd>
-            <dt>Agent context <span class="new">new</span></dt>
-            <dd>The instruction files, rules, skills and MCP servers an agent picks up in a workspace, with a rough token count. MCP secrets are never shown.</dd>
-          </dl>
+      <div class="mc">
+        <div class="mc-bar"><b>Mission control</b><span class="mc-tag" title="Animated demo with invented data">Demo</span><span id="mc-sum">4 agents · 3 working · 1 idle</span></div>
+        <div class="mc-cards">
+          <div class="mc-card" data-agent="gateway" data-state="work">
+            <div class="mc-head"><span class="avatar">X</span><div class="mc-name"><b>gateway</b><small>Codex CLI</small></div></div>
+            <div class="mc-st"><span class="chip">Working</span><span class="mc-t mono">1m 12s</span></div>
+            <pre class="mc-out">• Added migration
+  AddCancellationStatus
+• Needs a database write.</pre>
+            <div class="mc-foot"><span>88k tok</span><span>plan 62%</span></div>
+          </div>
+          <div class="mc-card" data-agent="orders" data-state="work">
+            <div class="mc-head"><span class="avatar">C</span><div class="mc-name"><b>orders-service</b><small>Claude Code</small></div></div>
+            <div class="mc-st"><span class="chip">Working</span><span class="mc-t mono">2m 03s</span></div>
+            <pre class="mc-out">● Edit approval.ts +12 −3
+● Bash npm test
+  PASS 14 tests
+✻ Running full suite…</pre>
+            <div class="mc-foot"><span>context 41%</span><span>$1.24</span></div>
+          </div>
+          <div class="mc-card" data-agent="docs" data-state="work">
+            <div class="mc-head"><span class="avatar">C</span><div class="mc-name"><b>docs-site</b><small>Claude Code</small></div></div>
+            <div class="mc-st"><span class="chip">Working</span><span class="mc-t mono">5m 40s</span></div>
+            <pre class="mc-out">● Write approval.md
+● Bash npm run build
+✻ Building…</pre>
+            <div class="mc-foot"><span>context 12%</span><span>$0.31</span></div>
+          </div>
+          <div class="mc-card" data-agent="web" data-state="idle">
+            <div class="mc-head"><span class="avatar">G</span><div class="mc-name"><b>web-ui</b><small>Gemini CLI</small></div></div>
+            <div class="mc-st"><span class="chip">Idle</span><span class="mc-t mono">18m 05s</span></div>
+            <pre class="mc-out">✦ Moved the date picker
+  into the shared package.
+  3 files changed.</pre>
+            <div class="mc-foot"><span>context 23%</span><span>$0.58</span></div>
+          </div>
         </div>
-        <div class="group">
-          <h3 class="group-title">Parallel work and review</h3>
-          <dl>
-            <dt>Worktrees <span class="new">new</span></dt>
-            <dd>Give each agent its own git worktree and branch, compare what it changed, then merge or remove it. Works with every supported agent.</dd>
-            <dt>Review notes</dt>
-            <dd>Comment on lines of a diff and hand every note, with file, lines and code, to an agent as one prompt.</dd>
-            <dt>Docs check <span class="new">new</span></dt>
-            <dd>Finds paths your docs and <code>AGENTS.md</code> name that no longer exist, and docs whose code changed since. Also as <code>kotilo-docs check</code> for CI.</dd>
-            <dt>Sessions and resume</dt>
-            <dd>Every agent session of the last 90 days with model, project, tokens and cost. Resume one in its folder with the agent's own resume command.</dd>
-          </dl>
-        </div>
-        <div class="group">
-          <h3 class="group-title">Usage and cost</h3>
-          <dl>
-            <dt>Usage, cost and limits</dt>
-            <dd>Tokens and estimated cost by day, week, 5-hour block, project, model and agent. Plan limits where the agent reports them. CSV and Excel export.</dd>
-            <dt>In the tray <span class="new">new</span></dt>
-            <dd>Today's tokens and cost, the active 5-hour block, your plan limits and the agents waiting for you, one click from the tray icon.</dd>
-            <dt>Unseen work stays marked</dt>
-            <dd>Finished work you have not looked at keeps a count on the taskbar icon, and you get one "while you were away" summary when you come back.</dd>
-          </dl>
-        </div>
-        <div class="group">
-          <h3 class="group-title">Around the terminal</h3>
-          <dl>
-            <dt>Composer and tasks</dt>
-            <dd>Longer prompts with file mentions and saved prompts. A personal task list, daily summaries and wait-time reports.</dd>
-            <dt>Quick commands</dt>
-            <dd>The shell commands and prompts you use every day, per workspace or for all, one click away.</dd>
-            <dt>Local dictation</dt>
-            <dd>Push-to-talk speech-to-text with Whisper, running entirely on your machine.</dd>
-            <dt>Themes and a snail</dt>
-            <dd>28 themes for the whole app and its terminals, Windows Terminal schemes import, and an optional robot snail on the taskbar that takes you to the agent that needs you.</dd>
-            <dt>Kotilo Deck</dt>
-            <dd>Your agents and their permission requests on a second screen with <a href="/deck/">Kotilo Deck</a>; approve or deny from there.</dd>
-          </dl>
+        <div class="mc-perm" id="mc-perm" role="region" aria-label="Permission request">
+          <div class="t">Codex CLI wants to run a command</div>
+          <div class="s"><span>gateway, waiting <span id="mc-wait">0s</span></span><span class="risk">Writes to a database</span></div>
+          <div class="cmd">$ dotnet ef database update --project Gateway</div>
+          <div class="btns">
+            <button type="button" class="primary" data-answer="Allowed once">Allow once</button>
+            <button type="button" data-answer="Always allowed">Always allow</button>
+            <button type="button" class="deny" data-answer="Denied">Deny</button>
+          </div>
         </div>
       </div>
     </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <h2>A closer look. <span class="soft">Demo data, real screens.</span></h2>
-      <div class="gallery cols-3">
-        <figure>
-          <img src="/assets/img/terminal-permission.webp" width="498" height="750" loading="lazy"
-               alt="Claude Code asks to run npm test; the permission card offers Allow once, Don't ask again and Deny over the terminal">
-          <figcaption><b>Permission answers</b>: one click, read from the agent's own dialog</figcaption>
-        </figure>
-        <figure>
-          <img src="/assets/img/timeline-diff.webp" width="644" height="800" loading="lazy"
-               alt="Timeline: the agent's plan and tool calls next to a diff of the files it changed">
-          <figcaption><b>Timeline and diff</b>: what the agent did and changed</figcaption>
-        </figure>
-        <figure>
-          <img src="/assets/img/usage.webp" width="1384" height="700" loading="lazy"
-               alt="Usage: daily tokens, 5-hour blocks and a breakdown by project, model or agent">
-          <figcaption><b>Usage and cost</b>: by day, block, project, model and agent</figcaption>
-        </figure>
+    <div class="taskbar">
+      <div class="wrap">
+        <span class="tb-app" title="Kotilo's taskbar button: a count of agents waiting for you and finished work you have not seen"><img src="/assets/img/kotilo.svg" alt=""><b class="tb-badge" id="mc-badge"></b></span>
+        <span class="msg" id="mc-msg">3 agents working</span>
+        <svg class="snail" viewBox="22 4 172 137.6" aria-hidden="true">
+          <circle class="halo" cx="88" cy="80" r="54"/>
+          <path class="ln" d="M158 70 L150 42 M170 70 L182 44"/>
+          <circle class="led" cx="150" cy="39" r="7"/>
+          <circle class="led" cx="182" cy="41" r="7"/>
+          <path class="m2" d="M40 140 a12 12 0 0 1 0 -24 H150 V80 a14 14 0 0 1 28 0 V126 a14 14 0 0 1 -14 14 Z"/>
+          <rect class="visor" x="156" y="84" width="16" height="6" rx="3"/>
+          <circle class="m1" cx="88" cy="80" r="48"/>
+          <path class="sp" d="M88 74 a8 8 0 0 1 8 8 a16 16 0 0 1 -16 16 a24 24 0 0 1 -24 -24 a32 32 0 0 1 32 -32 a40 40 0 0 1 40 40"/>
+          <circle class="led" cx="88" cy="82" r="7"/>
+        </svg>
       </div>
-      <p class="note">Screenshots use invented demo data.</p>
     </div>
-  </section>
+  </div>
 
-  <section id="agents">
+  <!-- Four stories instead of a feature wall: each has one picture and a short legend beside it. -->
+  <section id="features" class="stories">
     <div class="wrap">
-      <h2>Works with the agents you already use. <span class="soft">And plain shells.</span></h2>
-      <p class="section-lead">Kotilo installs an agent's hooks only when you click <b>Install</b>, backs up the agent's config first and removes only its own entries on uninstall. Any other CLI can join through an <code>adapter.json</code> file and the Agent Integration Protocol.</p>
-      <div class="agents">
-        <div class="agent"><span class="avatar">C</span><div>Claude Code<small>Hooks · usage</small></div></div>
-        <div class="agent"><span class="avatar">X</span><div>Codex CLI<small>Hooks · usage · plan limits</small></div></div>
-        <div class="agent"><span class="avatar">P</span><div>GitHub Copilot CLI<small>Hooks · tokens</small></div></div>
-        <div class="agent"><span class="avatar">G</span><div>Gemini CLI<small>Hooks · usage</small></div></div>
-        <div class="agent"><span class="avatar">Q</span><div>Qwen Code<small>Hooks · usage</small></div></div>
-        <div class="agent"><span class="avatar">D</span><div>Factory Droid<small>Hooks · usage</small></div></div>
-        <div class="agent"><span class="avatar">O</span><div>OpenCode<small>Plugin · usage</small></div></div>
-        <div class="agent"><span class="avatar">U</span><div>Cursor CLI<small>Hooks · screen rules</small></div></div>
-        <div class="agent"><span class="avatar">&gt;_</span><div>Plain shells<small>PowerShell, cmd, Git Bash, WSL, bash, zsh</small></div></div>
-        <div class="agent"><span class="avatar" style="color: var(--accent)">+</span><div>Your own agent<small>adapter.json · protocol</small></div></div>
-      </div>
-      <p class="note">Details and known gaps per agent: <a href="https://github.com/kotilo-dev/kotilo#supported-agents">support table</a>.</p>
+      <article class="story" id="agents">
+        <h2>Your agents, unmodified, in real terminals</h2>
+        <p class="story-lead">Agents run as they are, signed in with your own account, in tabs and split panes next to your own shells. Kotilo listens to the hooks and plugins they already provide, so it knows what each session is doing, including sessions you started outside Kotilo.</p>
+        <div class="story-body">
+          <div class="story-visual">
+            <div class="table-wrap">
+              <table class="support">
+                <thead><tr><th scope="col">Agent</th><th scope="col">Connects through</th><th scope="col">Usage data</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Claude Code</th><td>Hooks</td><td>Yes, plan limits with an optional helper</td></tr>
+                  <tr><th scope="row">Codex CLI</th><td>Hooks</td><td>Yes, with plan limits</td></tr>
+                  <tr><th scope="row">GitHub Copilot CLI</th><td>Hooks</td><td>Token counts</td></tr>
+                  <tr><th scope="row">Gemini CLI</th><td>Hooks</td><td>Yes</td></tr>
+                  <tr><th scope="row">Qwen Code</th><td>Hooks</td><td>Yes</td></tr>
+                  <tr><th scope="row">Factory Droid</th><td>Hooks</td><td>Yes</td></tr>
+                  <tr><th scope="row">OpenCode</th><td>A plugin</td><td>Yes</td></tr>
+                  <tr><th scope="row">Cursor CLI</th><td>Hooks and the screen</td><td>No</td></tr>
+                  <tr><th scope="row">Plain shells<small>PowerShell, cmd, Git Bash, WSL, bash, zsh</small></th><td>Terminal activity</td><td>No</td></tr>
+                  <tr><th scope="row">Your own agent</th><td>An <code>adapter.json</code> file and the Agent Integration Protocol</td><td>What it reports</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note">Usage data means token counts and an estimated cost. Kotilo installs an agent's hooks only when you click <b>Install</b>, backs up the agent's config first and removes only its own entries on uninstall. Known gaps per agent are in the <a href="https://github.com/kotilo-dev/kotilo/wiki/Agent-integrations#supported-agents">support table</a>.</p>
+          </div>
+          <dl class="legend">
+            <div><dt>Real terminals</dt><dd>Tabs and split panes for any shell or agent CLI, with clickable <code>file:line</code> links, a file tree, a viewer and diffs.</dd></div>
+            <div><dt>Composer and quick commands</dt><dd>Longer prompts with file mentions and saved prompts, and the commands you run every day one click away.</dd></div>
+            <div><dt>Local dictation</dt><dd>Push-to-talk speech-to-text with Whisper, running entirely on your machine.</dd></div>
+            <div><dt>Themes</dt><dd>28 themes for the app and its terminals, Windows Terminal schemes import and a translucent window background.</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="story">
+        <h2>When an agent needs you, you see it</h2>
+        <p class="story-lead">An agent that waits for permission or for your answer goes to the top of the Agents panel, and Kotilo tells you once, with a toast and a count on its taskbar button. You answer in one click and the agent carries on.</p>
+        <div class="story-body">
+          <figure class="story-shot">
+            <img src="/assets/img/desktop/needs-you.webp" width="740" height="392" loading="lazy"
+                 alt="The Agents panel lists Codex as waiting and Claude as working. Codex's permission card asks to run git push --force origin main, flagged by the Force push rule, with Allow once, Always allow in this project, Deny and Answer in terminal.">
+          </figure>
+          <dl class="legend">
+            <div><dt>Permission card</dt><dd>The tool, the command or file and a risk label. Allow once, always allow in this project or deny, or answer in the terminal.</dd></div>
+            <div><dt>Watch rules</dt><dd>Flag risky calls, such as a force push, secret files, wide deletes or dropping a table, on the card, the timeline and in a toast. They never block anything.</dd></div>
+            <div><dt>Mission control and the tray</dt><dd>Every running agent on one screen. Finished work you have not looked at stays marked, and the tray shows the agents waiting for you.</dd></div>
+            <div><dt>A snail and a second screen</dt><dd>An optional robot snail on the taskbar takes you to the agent that needs you. <a href="/deck/">Kotilo Deck</a> lets you approve or deny from a second screen.</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="story">
+        <h2>Run agents in parallel and review what they did</h2>
+        <p class="story-lead">Give each agent its own branch, follow its plan and tool calls on the timeline, and send your review back as one prompt.</p>
+        <div class="story-body">
+          <figure class="story-shot">
+            <img src="/assets/img/desktop/review.webp" width="780" height="620" loading="lazy"
+                 alt="A diff of approval.ts with two review notes on its lines, next to the timeline: the agent's plan with three of five steps done and its recent tool calls.">
+          </figure>
+          <dl class="legend">
+            <div><dt>Worktrees</dt><dd>Each agent can work in its own git worktree and branch. Compare what it changed, then merge or remove it.</dd></div>
+            <div><dt>Timeline and review notes</dt><dd>What each session did and the files it changed. Comment on lines of a diff and hand every note to the agent as one prompt.</dd></div>
+            <div><dt>Docs check</dt><dd>Finds docs and <code>AGENTS.md</code> files that name paths which no longer exist, or whose code changed since. Also as <code>kotilo-docs check</code> for CI.</dd></div>
+            <div><dt>Sessions and resume</dt><dd>Every agent session of the last 90 days with model, tokens and cost. Resume one with the agent's own resume command.</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="story story-wide">
+        <h2>See what it costs and how close the limits are</h2>
+        <p class="story-lead">Kotilo reads token counts from your agents' own logs and estimates the cost on your machine.</p>
+        <div class="story-body">
+          <figure class="story-shot">
+            <img src="/assets/img/desktop/limits.webp" width="1184" height="300" loading="lazy"
+                 alt="The current 5-hour block at 1.24 million tokens, about 4.82 dollars, with 2 hours 20 minutes left; totals for today and this week; plan limits for Claude Code and Codex CLI at 42, 18, 62 and 31 percent.">
+          </figure>
+          <dl class="legend">
+            <div><dt>Usage and cost</dt><dd>Tokens and estimated cost by day, week, 5-hour block, project, model and agent, with CSV and Excel export.</dd></div>
+            <div><dt>Plan limits</dt><dd>Where the agent reports them: Codex, and Claude Code through an optional status line helper.</dd></div>
+            <div><dt>Tasks and reports</dt><dd>A personal task list, daily summaries, and wait-time and cost reports.</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <p class="stories-more">Kotilo also shows the instruction files, skills and MCP servers an agent picks up, has an assistant that runs on your own agent CLI or a local model, and updates itself. The <a href="https://github.com/kotilo-dev/kotilo/wiki">guide</a> describes every feature with screenshots.</p>
     </div>
   </section>
 
   <section id="privacy">
     <div class="wrap">
-      <h2>Privacy. <span class="soft">Nothing to sign up for.</span></h2>
-      <p class="section-lead">Kotilo does not wrap or replace your agents and has no server of its own.</p>
+      <h2>Your work stays on your machine</h2>
+      <p class="section-lead">Kotilo does not wrap or replace your agents, and it has no server of its own. There is nothing to sign up for.</p>
       <dl class="facts-list">
         <div><dt>No telemetry</dt><dd>No analytics, crash reports or tracking of any kind.</dd></div>
         <div><dt>No transcript content at rest</dt><dd>Prompts and responses are never written to Kotilo's database or logs; only counts and metadata.</dd></div>
         <div><dt>Agent credentials stay untouched</dt><dd>Kotilo does not read, copy, store or send any agent's login or token files.</dd></div>
         <div><dt>Your config files stay yours</dt><dd>Hooks are installed only when you ask, backup-first, and only Kotilo's own entries are changed.</dd></div>
         <div><dt>Local data</dt><dd>Settings, usage, tasks and reports live in local folders; AI provider keys in Windows Credential Manager.</dd></div>
-        <div><dt>Few, optional connections</dt><dd>Update check (can be turned off), Whisper model download when you pick one, and AI providers you configure.</dd></div>
+        <div><dt>Few, optional connections</dt><dd>The update check (can be turned off), a Whisper model download when you pick one, and AI providers you configure.</dd></div>
       </dl>
-      <p class="note">Full details: <a href="https://github.com/kotilo-dev/kotilo/blob/main/docs/legal/privacy.md">privacy policy</a>.</p>
+      <p class="note">Full details are in the <a href="https://github.com/kotilo-dev/kotilo/blob/main/docs/legal/privacy.md">privacy policy</a>.</p>
     </div>
   </section>
 
   <section id="download" class="download">
     <div class="wrap">
-      <h2>Download. <span class="soft">Free, no account.</span></h2>
-      <div class="dl-group">
-        <p><b>Windows:</b> per-user installer, no administrator rights needed. Requires Windows 11 and the WebView2 Runtime (installed automatically if missing). Updates arrive automatically from GitHub Releases.</p>
-        <div class="cta">
-          <a class="btn btn-primary" id="dl-x64" href="https://github.com/kotilo-dev/kotilo/releases/latest">Windows x64</a>
-          <a class="btn" id="dl-arm64" href="https://github.com/kotilo-dev/kotilo/releases/latest">Windows ARM64</a>
+      <h2>Download Kotilo Desktop</h2>
+      <p class="section-lead">Free, with no account. <span id="dl-version">The latest release</span> is on <a href="https://github.com/kotilo-dev/kotilo/releases">GitHub Releases</a>, with release notes.</p>
+      <div class="dl-grid">
+        <div class="dl-os">
+          <h3>Windows</h3>
+          <div class="cta">
+            <a class="btn btn-primary" id="dl-x64" href="https://github.com/kotilo-dev/kotilo/releases/latest">Windows x64</a>
+            <a class="btn" id="dl-arm64" href="https://github.com/kotilo-dev/kotilo/releases/latest">Windows ARM64</a>
+          </div>
+          <p>Windows 11. A per-user installer: no administrator rights needed, and updates arrive automatically.</p>
+        </div>
+        <div class="dl-os">
+          <h3>Linux</h3>
+          <div class="cta">
+            <a class="btn" id="dl-deb" href="https://github.com/kotilo-dev/kotilo/releases/latest">.deb</a>
+            <a class="btn" id="dl-rpm" href="https://github.com/kotilo-dev/kotilo/releases/latest">.rpm</a>
+            <a class="btn" id="dl-appimage" href="https://github.com/kotilo-dev/kotilo/releases/latest">AppImage</a>
+          </div>
+          <p>x64, for Debian, Ubuntu, Fedora, openSUSE, or any distribution with WebKitGTK 4.1. Dictation, the mascot and global hotkeys are not on Linux yet.</p>
+        </div>
+        <div class="dl-os">
+          <h3>macOS preview</h3>
+          <div class="cta">
+            <a class="btn" id="dl-mac-arm" href="https://github.com/kotilo-dev/kotilo/releases/latest">Apple Silicon</a>
+            <a class="btn" id="dl-mac-intel" href="https://github.com/kotilo-dev/kotilo/releases/latest">Intel</a>
+          </div>
+          <p>macOS 14 Sonoma or later. Dictation, the mascot, global hotkeys and the Dock badge are not on macOS yet.</p>
         </div>
       </div>
-      <div class="dl-group">
-        <p><b>Linux (x64):</b> .deb for Debian and Ubuntu, .rpm for Fedora and openSUSE, or an AppImage for any distribution with WebKitGTK 4.1. Dictation, the mascot and global hotkeys are not on Linux yet.</p>
-        <div class="cta">
-          <a class="btn" id="dl-deb" href="https://github.com/kotilo-dev/kotilo/releases/latest">.deb</a>
-          <a class="btn" id="dl-rpm" href="https://github.com/kotilo-dev/kotilo/releases/latest">.rpm</a>
-          <a class="btn" id="dl-appimage" href="https://github.com/kotilo-dev/kotilo/releases/latest">AppImage</a>
-        </div>
-      </div>
-      <div class="dl-group">
-        <p><b>macOS (preview):</b> macOS 14 Sonoma or later. Open the .dmg and drag Kotilo to Applications. Apple Silicon is M1 and later; About This Mac shows your chip. Dictation, the mascot, global hotkeys and the Dock badge are not on macOS yet.</p>
-        <div class="cta">
-          <a class="btn" id="dl-mac-arm" href="https://github.com/kotilo-dev/kotilo/releases/latest">Apple Silicon</a>
-          <a class="btn" id="dl-mac-intel" href="https://github.com/kotilo-dev/kotilo/releases/latest">Intel</a>
-        </div>
-      </div>
-      <div class="meta"><span id="dl-version">Latest release</span> · <a href="https://github.com/kotilo-dev/kotilo/releases">all releases and release notes</a></div>
-      <div class="callout">
-        <b>Beta, not code-signed yet.</b> Windows SmartScreen may warn about an unknown publisher: choose <b>More info → Run anyway</b> if you trust the download. Smart App Control blocks unsigned apps; with it turned on, wait for a signed release or build from source. Signing through the SignPath Foundation is in progress, see the <a href="https://github.com/kotilo-dev/kotilo#code-signing-policy">code signing policy</a>.
-      </div>
-      <div class="callout">
-        <b>macOS preview, not notarized yet.</b> macOS blocks the first start: click <b>Done</b>, then open System Settings → Privacy &amp; Security and click <b>Open Anyway</b> next to Kotilo. If macOS says the app is damaged, run <code>xattr -dr com.apple.quarantine /Applications/Kotilo.app</code> in Terminal. See <a href="https://github.com/kotilo-dev/kotilo#macos-beta">first launch on macOS</a>.
+      <div class="first-start">
+        <p><b>Windows releases are not code-signed yet.</b> SmartScreen may warn about an unknown publisher: if you trust the download, choose <b>More info</b>, then <b>Run anyway</b>. Smart App Control blocks unsigned apps; with it turned on, wait for a signed release or build from source. Signing through the SignPath Foundation is in progress, see the <a href="https://github.com/kotilo-dev/kotilo#code-signing-policy">code signing policy</a>.</p>
+        <p><b>The macOS preview is not notarized yet.</b> After the first start is blocked, open System Settings, then Privacy &amp; Security, and click <b>Open Anyway</b> next to Kotilo. If macOS says the app is damaged, run <code>xattr -dr com.apple.quarantine /Applications/Kotilo.app</code> in Terminal.</p>
+        <p class="note">Step by step, with pictures: <a href="https://github.com/kotilo-dev/kotilo/wiki/Installation">installation guide</a>.</p>
       </div>
     </div>
   </section>
@@ -219,6 +270,7 @@
   <div class="wrap">
     <div class="links">
       <a href="https://github.com/kotilo-dev/kotilo">GitHub</a>
+      <a href="https://github.com/kotilo-dev/kotilo/wiki">Guide</a>
       <a href="https://github.com/kotilo-dev/kotilo/releases">Releases</a>
       <a href="https://github.com/kotilo-dev/kotilo#code-signing-policy">Code signing policy</a>
       <a href="https://github.com/kotilo-dev/kotilo/blob/main/docs/legal/privacy.md">Privacy</a>
@@ -228,7 +280,7 @@
       <a href="/">More tools from Kotilo</a>
     </div>
     <p>Kotilo works with Claude Code, Codex, GitHub Copilot CLI, Gemini CLI, Qwen Code, Factory Droid, OpenCode and Cursor CLI. It is an independent open-source project, not affiliated with, sponsored by or endorsed by Anthropic, OpenAI, GitHub/Microsoft, Google, Alibaba, Factory, SST/OpenCode or Anysphere. Their product names are trademarks of their respective owners and are used only to describe compatibility.</p>
-    <p>This website sets no cookies and has no analytics; the download buttons ask the GitHub API for the latest release. Fonts: Fraunces and JetBrains Mono (SIL Open Font License).</p>
+    <p>This website sets no cookies and has no analytics; the download buttons ask the GitHub API for the latest release. Font: Recursive (SIL Open Font License).</p>
   </div>
 </footer>
 
@@ -242,9 +294,10 @@
         const asset = rel.assets.find(a => a.name.endsWith(suffix));
         if (asset) document.getElementById("dl-" + id).href = asset.browser_download_url;
       }
-      document.getElementById("dl-version").textContent = rel.tag_name;
+      document.getElementById("dl-version").textContent = "Version " + rel.tag_name.replace(/^v/, "");
     })
     .catch(() => {});
 </script>
+<script src="/assets/demo.js" defer></script>
 </body>
 </html>

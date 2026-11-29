@@ -7,7 +7,7 @@
   <meta name="description" content="Privacy policy of the Kotilo New Tab browser extension: no account, no analytics, no advertising; which public services the page contacts and what each receives.">
   <link rel="icon" type="image/svg+xml" href="/assets/img/newtab/icon.svg">
   <link rel="canonical" href="https://kotilo.dev/newtab/privacy/">
-  <link rel="preload" href="/assets/fonts/Fraunces-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/Recursive-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
@@ -46,15 +46,15 @@
       <table>
         <thead><tr><th>Service</th><th>When</th><th>What it receives</th></tr></thead>
         <tbody>
-          <tr><td>Open-Meteo (api.open-meteo.com, geocoding-api.open-meteo.com)</td><td>Weather card</td><td>Your approximate coordinates (only if you allow location access) or the city you type</td></tr>
-          <tr><td>BigDataCloud (api.bigdatacloud.net)</td><td>Weather card, automatic location</td><td>Your approximate coordinates, to show the city name</td></tr>
-          <tr><td>Nager.Date (date.nager.at)</td><td>Calendar</td><td>The country you selected for public holidays and the year</td></tr>
-          <tr><td>BrainyQuote (brainyquote.com)</td><td>Quote of the day</td><td>Nothing beyond the request for the public daily quote feed</td></tr>
-          <tr><td>currency-api (cdn.jsdelivr.net, currency-api.pages.dev)</td><td>Markets card</td><td>Your selected base currency</td></tr>
-          <tr><td>DuckDuckGo (icons.duckduckgo.com)</td><td>Firefox only, bookmark icons</td><td>The domain names of your bookmarks (Chrome uses its own local icon cache instead)</td></tr>
-          <tr><td>Finnhub (finnhub.io)</td><td>Only if you add your own Finnhub API key</td><td>Your API key and the stock symbols you watch</td></tr>
-          <tr><td>TEFAS (tefas.gov.tr)</td><td>Only if you turn on the regional "Turkey — TEFAS funds" source</td><td>The fund codes you watch</td></tr>
-          <tr><td>RSS feeds you add</td><td>Only for feeds you add</td><td>A normal request for that feed</td></tr>
+          <tr><td>Open-Meteo (api.open-meteo.com, geocoding-api.open-meteo.com)</td><td data-label="When">Weather card</td><td data-label="What it receives">Your approximate coordinates (only if you allow location access) or the city you type</td></tr>
+          <tr><td>BigDataCloud (api.bigdatacloud.net)</td><td data-label="When">Weather card, automatic location</td><td data-label="What it receives">Your approximate coordinates, to show the city name</td></tr>
+          <tr><td>Nager.Date (date.nager.at)</td><td data-label="When">Calendar</td><td data-label="What it receives">The country you selected for public holidays and the year</td></tr>
+          <tr><td>BrainyQuote (brainyquote.com)</td><td data-label="When">Quote of the day</td><td data-label="What it receives">Nothing beyond the request for the public daily quote feed</td></tr>
+          <tr><td>currency-api (cdn.jsdelivr.net, currency-api.pages.dev)</td><td data-label="When">Markets card</td><td data-label="What it receives">Your selected base currency</td></tr>
+          <tr><td>DuckDuckGo (icons.duckduckgo.com)</td><td data-label="When">Firefox only, bookmark icons</td><td data-label="What it receives">The domain names of your bookmarks (Chrome uses its own local icon cache instead)</td></tr>
+          <tr><td>Finnhub (finnhub.io)</td><td data-label="When">Only if you add your own Finnhub API key</td><td data-label="What it receives">Your API key and the stock symbols you watch</td></tr>
+          <tr><td>TEFAS (tefas.gov.tr)</td><td data-label="When">Only if you turn on the regional "Turkey — TEFAS funds" source</td><td data-label="What it receives">The fund codes you watch</td></tr>
+          <tr><td>RSS feeds you add</td><td data-label="When">Only for feeds you add</td><td data-label="What it receives">A normal request for that feed</td></tr>
         </tbody>
       </table>
     </div>

@@ -12,8 +12,8 @@
   <meta property="og:url" content="https://kotilo.dev/kit/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://kotilo.dev/kit/">
-  <meta name="theme-color" content="#14110f">
-  <link rel="preload" href="/assets/fonts/Fraunces-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#18201c">
+  <link rel="preload" href="/assets/fonts/Recursive-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
@@ -35,13 +35,13 @@
   <div class="hero wrap">
     <div class="hero-text">
       <img class="hero-icon" src="/assets/img/kit/icon.svg" alt="">
-      <h1>Copy a JWT, press two keys. <span class="soft">The payload is on your clipboard.</span></h1>
+      <h1>Copy a JWT, press two keys. The payload is on your clipboard.</h1>
       <p class="lead">Kotilo Kit is an offline, keyboard-first developer toolbox: Base64, JSON, JWT, timestamps, regex, hashes and 25 more tools in one window. No network calls, no telemetry, no clipboard history.</p>
       <div class="cta">
         <a class="btn btn-primary" href="#download">Download</a>
         <a class="btn" href="https://github.com/kotilo-dev/kotilo-kit">Source on GitHub</a>
       </div>
-      <div class="meta">Windows · macOS (universal) · Linux · command line · MIT</div>
+      <div class="meta">For Windows, macOS (universal) and Linux, with a command-line version. Free and open source under MIT.</div>
     </div>
     <div class="shot bare">
       <img src="/assets/img/kit/palette.webp" width="1440" height="960"
@@ -51,7 +51,7 @@
 
   <section id="how">
     <div class="wrap">
-      <h2>Clipboard to result in two keystrokes. <span class="soft">No window juggling.</span></h2>
+      <h2>Clipboard to result in two keystrokes. No window juggling.</h2>
       <p class="section-lead">Copy a JWT, press <kbd>Ctrl+Shift+K</kbd> (<kbd>Cmd+Shift+K</kbd> on macOS), hit <kbd>Enter</kbd>: the decoded payload is on your clipboard.</p>
       <div class="features">
         <div class="group">
@@ -87,7 +87,7 @@
 
   <section>
     <div class="wrap">
-      <h2>A closer look. <span class="soft">The full window.</span></h2>
+      <h2>A closer look at the full window</h2>
       <div class="gallery">
         <figure>
           <img src="/assets/img/kit/full-window.webp" width="1440" height="900" loading="lazy" alt="Full window: JWT decode with header, payload and time claims">
@@ -103,17 +103,17 @@
 
   <section id="tools">
     <div class="wrap">
-      <h2>31 built-in tools. <span class="soft">All offline.</span></h2>
+      <h2>31 built-in tools, all offline</h2>
       <div class="table-wrap">
         <table class="tools">
           <tbody>
-            <tr><td>Encoding</td><td>Base64 · URL encode · JWT decode · HTML entities · Hex / text / binary · Unicode inspector</td></tr>
-            <tr><td>Format</td><td>JSON format · JSON ⇄ YAML ⇄ TOML ⇄ XML · CSV ⇄ JSON ⇄ Markdown · JSON to types · XML format · SQL format</td></tr>
-            <tr><td>Text</td><td>Case converter · Line tools · Text diff · Regex tester · Escape / unescape · Fake data · Text counter</td></tr>
-            <tr><td>Time · Number</td><td>Unix timestamp · Cron expression · Duration calculator · Number bases &amp; units</td></tr>
-            <tr><td>Generate · Crypto</td><td>UUID / ULID · Hash · Password generator</td></tr>
-            <tr><td>Web · Network</td><td>URL parser · Query string · HTTP status &amp; MIME</td></tr>
-            <tr><td>Color · Visual</td><td>Color converter · Theme palette</td></tr>
+            <tr><td>Encoding</td><td>Base64, URL encode, JWT decode, HTML entities, hex / text / binary, Unicode inspector</td></tr>
+            <tr><td>Format</td><td>JSON format, JSON ⇄ YAML ⇄ TOML ⇄ XML, CSV ⇄ JSON ⇄ Markdown, JSON to types, XML format, SQL format</td></tr>
+            <tr><td>Text</td><td>Case converter, line tools, text diff, regex tester, escape / unescape, fake data, text counter</td></tr>
+            <tr><td>Time and numbers</td><td>Unix timestamp, cron expression, duration calculator, number bases &amp; units</td></tr>
+            <tr><td>Generators and crypto</td><td>UUID / ULID, hash, password generator</td></tr>
+            <tr><td>Web and network</td><td>URL parser, query string, HTTP status &amp; MIME</td></tr>
+            <tr><td>Color</td><td>Color converter, theme palette</td></tr>
           </tbody>
         </table>
       </div>
@@ -123,7 +123,7 @@
 
   <section id="cli">
     <div class="wrap">
-      <h2>The same tools in your shell. <span class="soft">Pipe in, pipe out.</span></h2>
+      <h2>The same tools in your shell. Pipe in, pipe out.</h2>
       <p class="section-lead">Every tool also runs from the terminal, reading standard input. Bare words select options, <code>--json</code> prints the result with metadata, and <code>detect</code> tells you which tool fits an input.</p>
       <pre class="cmd">echo 1700000000 | kotilo kit timestamp --tz Europe/Istanbul
 echo '*/15 9-17 * * 1-5' | kotilo kit cron
@@ -134,20 +134,35 @@ pbpaste | kotilo kit detect</pre>
 
   <section id="download" class="download">
     <div class="wrap">
-      <h2>Download. <span class="soft">Free, no account.</span></h2>
-      <div class="dl-group">
-        <p>Installers for every platform, all working offline.</p>
-        <div class="cta">
-          <a class="btn btn-primary" id="dl-setup" href="https://github.com/kotilo-dev/kotilo-kit/releases/latest">Windows installer</a>
-          <a class="btn" id="dl-msi" href="https://github.com/kotilo-dev/kotilo-kit/releases/latest">Windows MSI</a>
-          <a class="btn" id="dl-dmg" href="https://github.com/kotilo-dev/kotilo-kit/releases/latest">macOS (universal)</a>
-          <a class="btn" id="dl-appimage" href="https://github.com/kotilo-dev/kotilo-kit/releases/latest">AppImage</a>
-          <a class="btn" id="dl-deb" href="https://github.com/kotilo-dev/kotilo-kit/releases/latest">.deb</a>
+      <h2>Download Kotilo Kit</h2>
+      <p class="section-lead">Free, with no account, and every build works offline. <span id="dl-version">The latest release</span> is on <a href="https://github.com/kotilo-dev/kotilo-kit/releases">GitHub Releases</a>, with release notes.</p>
+      <div class="dl-grid">
+        <div class="dl-os">
+          <h3>Windows</h3>
+          <div class="cta">
+            <a class="btn btn-primary" id="dl-setup" href="https://github.com/kotilo-dev/kotilo-kit/releases/latest">Windows installer</a>
+            <a class="btn" id="dl-msi" href="https://github.com/kotilo-dev/kotilo-kit/releases/latest">Windows MSI</a>
+          </div>
+          <p>A setup program or an MSI package.</p>
+        </div>
+        <div class="dl-os">
+          <h3>macOS</h3>
+          <div class="cta">
+            <a class="btn" id="dl-dmg" href="https://github.com/kotilo-dev/kotilo-kit/releases/latest">macOS (universal)</a>
+          </div>
+          <p>One universal build for Apple silicon and Intel Macs.</p>
+        </div>
+        <div class="dl-os">
+          <h3>Linux</h3>
+          <div class="cta">
+            <a class="btn" id="dl-appimage" href="https://github.com/kotilo-dev/kotilo-kit/releases/latest">AppImage</a>
+            <a class="btn" id="dl-deb" href="https://github.com/kotilo-dev/kotilo-kit/releases/latest">.deb</a>
+          </div>
+          <p>The AppImage runs on any distribution and carries its own WebKitGTK, so it is larger (about 80 MB); the .deb is for Debian and Ubuntu.</p>
         </div>
       </div>
-      <div class="meta"><span id="dl-version">Latest release</span> · <a href="https://github.com/kotilo-dev/kotilo-kit/releases">all releases and release notes</a></div>
       <div class="callout">
-        <b>Not code-signed yet.</b> On Windows, SmartScreen shows "unknown publisher": choose <b>More info → Run anyway</b> if you trust the download. On macOS, open the app the first time with right-click → <b>Open</b>.
+        <b>Not code-signed yet.</b> On Windows, SmartScreen shows "unknown publisher": if you trust the download, choose <b>More info</b>, then <b>Run anyway</b>. On macOS, open the app the first time with a right-click and <b>Open</b>.
       </div>
     </div>
   </section>
@@ -162,7 +177,7 @@ pbpaste | kotilo kit detect</pre>
       <a href="https://github.com/kotilo-dev/kotilo-kit/blob/main/LICENSE">License (MIT)</a>
       <a href="/">More tools from Kotilo</a>
     </div>
-    <p>This website sets no cookies and has no analytics; the download buttons ask the GitHub API for the latest release. Fonts: Fraunces and JetBrains Mono (SIL Open Font License).</p>
+    <p>This website sets no cookies and has no analytics; the download buttons ask the GitHub API for the latest release. Font: Recursive (SIL Open Font License).</p>
   </div>
 </footer>
 
@@ -176,7 +191,7 @@ pbpaste | kotilo kit detect</pre>
         const asset = rel.assets.find(a => a.name.endsWith(suffix));
         if (asset) document.getElementById("dl-" + id).href = asset.browser_download_url;
       }
-      document.getElementById("dl-version").textContent = rel.tag_name;
+      document.getElementById("dl-version").textContent = "Version " + rel.tag_name.replace(/^v/, "");
     })
     .catch(() => {});
 </script>
